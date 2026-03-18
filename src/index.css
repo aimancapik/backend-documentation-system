@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@media print {
+  /* ── Hide UI chrome ── */
+  .no-print {
+    display: none !important;
+  }
+
+  /* ── Page setup ── */
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+  }
+
+  /* ── Force white background, black text everywhere ── */
+  *,
+  *::before,
+  *::after {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body,
+  #root,
+  .print-root {
+    background: white !important;
+    font-family: 'Georgia', serif;
+    font-size: 11pt;
+    line-height: 1.6;
+  }
+
+  /* ── Print header injected via ::before on main ── */
+  .print-document::before {
+    content: "API DOCUMENTATION";
+    display: block;
+    font-size: 22pt;
+    font-weight: 900;
+    font-family: 'Arial Black', sans-serif;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    border-bottom: 3px solid black;
+    padding-bottom: 8pt;
+    margin-bottom: 4pt;
+  }
+
+  .print-document::after {
+    content: "Organized by intent, explained for humans.";
+    display: block;
+    font-size: 9pt;
+    color: #555 !important;
+    font-style: italic;
+    margin-bottom: 24pt;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 12pt;
+  }
+
+  /* ── Remove card border shadow, use simple border ── */
+  .print-card {
+    border: 2px solid black !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* ── Workflow title ── */
+  .print-workflow-title {
+    font-size: 18pt;
+    font-weight: 900;
+    text-transform: uppercase;
+    border-bottom: 2px solid black;
+    padding-bottom: 6pt;
+    margin-bottom: 4pt;
+    text-decoration: none !important;
+  }
+
+  .print-workflow-desc {
+    font-size: 10pt;
+    color: #444 !important;
+    font-style: italic;
+    margin-bottom: 20pt;
+  }
+
+  /* ── Step rows ── */
+  .print-step {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 12pt;
+    align-items: flex-start;
+    padding: 14pt 0;
+    border-bottom: 1px solid #e0e0e0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-step:last-child {
+    border-bottom: none;
+  }
+
+  /* ── Step number badge ── */
+  .print-step-num {
+    width: 32pt;
+    height: 32pt;
+    min-width: 32pt;
+    border: 2px solid black !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 13pt;
+    font-family: 'Arial Black', sans-serif;
+    flex-shrink: 0;
+    margin-top: 2pt;
+  }
+
+  /* ── Method badge — force colour printing ── */
+  .print-method-badge {
+    font-size: 7pt;
+    font-weight: 900;
+    padding: 2pt 5pt;
+    border: 1.5px solid black !important;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  .print-method-GET    { background: #d1fae5 !important; color: black !important; }
+  .print-method-POST   { background: #dbeafe !important; color: black !important; }
+  .print-method-PUT    { background: #fef3c7 !important; color: black !important; }
+  .print-method-PATCH  { background: #ede9fe !important; color: black !important; }
+  .print-method-DELETE { background: #fee2e2 !important; color: black !important; }
+
+  /* ── Step path / name row ── */
+  .print-step-meta {
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+    margin-bottom: 5pt;
+    flex-wrap: wrap;
+  }
+
+  .print-step-path {
+    font-family: 'Courier New', monospace;
+    font-size: 9pt;
+    color: #555 !important;
+  }
+
+  .print-step-name {
+    font-size: 13pt;
+    font-weight: 900;
+    font-style: italic;
+    margin-left: auto;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+
+  /* ── Description block ── */
+  .print-step-desc {
+    border-left: 3px solid black !important;
+    padding: 6pt 10pt;
+    font-size: 10pt;
+    background: #f9f9f9 !important;
+    margin-bottom: 6pt;
+  }
+
+  /* ── Code snippet ── */
+  .print-step-code {
+    font-family: 'Courier New', monospace;
+    font-size: 8.5pt;
+    background: #f3f3f3 !important;
+    border: 1px solid #ccc !important;
+    padding: 5pt 8pt;
+    color: #333 !important;
+    white-space: pre;
+    overflow: hidden;
+  }
+
+  /* ── Footer ── */
+  .print-footer {
+    display: block !important;
+    margin-top: 24pt;
+    padding-top: 10pt;
+    border-top: 1px solid #ccc !important;
+    font-size: 8pt;
+    color: #888 !important;
+    text-align: right;
+    background: white !important;
+  }
+}
